@@ -1,0 +1,816 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Coding Quest</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #dbeafe, #e9d5ff);
+}
+
+.container {
+    width: 92%;
+    max-width: 600px;
+    background: white;
+    padding: 30px;
+    border-radius: 25px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+
+h1 {
+    color: #5b21b6;
+}
+
+h2 {
+    color: #2563eb;
+}
+
+p {
+    font-size: 18px;
+}
+
+button {
+    border: none;
+    padding: 13px 20px;
+    margin: 8px;
+    border-radius: 12px;
+    background: #5b21b6;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #40158a;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.subject {
+    display: block;
+    width: 85%;
+    margin: 12px auto;
+}
+
+.option {
+    display: block;
+    width: 90%;
+    margin: 10px auto;
+    background: #2563eb;
+}
+
+.option.selected {
+    background: #16a34a;
+}
+
+.hidden {
+    display: none;
+}
+
+.code {
+    background: #111827;
+    color: white;
+    padding: 18px;
+    border-radius: 12px;
+    text-align: left;
+    white-space: pre-wrap;
+    margin: 20px 0;
+}
+
+#feedback {
+    font-size: 18px;
+    font-weight: bold;
+    min-height: 30px;
+}
+
+.score {
+    font-size: 45px;
+    font-weight: bold;
+    color: #5b21b6;
+}
+
+#nextBtn {
+    background: #16a34a;
+}
+
+</style>
+
+</head>
+
+<body>
+
+
+<div class="container">
+
+
+<!-- HOME PAGE -->
+
+<div id="homePage">
+
+    <h1>💻 Coding Quest</h1>
+
+    <p>Test Your Programming Knowledge!</p>
+
+    <p>
+        Choose a subject and complete the challenge.
+    </p>
+
+    <button onclick="showSubjects()">
+        START QUEST 🚀
+    </button>
+
+</div>
+
+
+
+<!-- SUBJECT PAGE -->
+
+<div id="subjectPage" class="hidden">
+
+    <h1>Choose Your Subject</h1>
+
+    <button class="subject" onclick="startQuiz('C')">
+        🔵 C Programming
+    </button>
+
+    <button class="subject" onclick="startQuiz('C++')">
+        🟣 C++ Programming
+    </button>
+
+    <button class="subject" onclick="startQuiz('HTML')">
+        🟠 HTML
+    </button>
+
+    <button class="subject" onclick="startQuiz('SQL')">
+        🟢 SQL
+    </button>
+
+</div>
+
+
+
+<!-- QUIZ PAGE -->
+
+<div id="quizPage" class="hidden">
+
+    <h2 id="subjectTitle"></h2>
+
+    <p id="questionNumber"></p>
+
+    <h3 id="question"></h3>
+
+    <div id="codeBox"></div>
+
+    <div id="options"></div>
+
+    <button id="submitBtn" onclick="submitAnswer()">
+        SUBMIT ANSWER
+    </button>
+
+    <p id="feedback"></p>
+
+    <button id="nextBtn"
+            onclick="nextQuestion()"
+            style="display:none;">
+        NEXT QUESTION ➡️
+    </button>
+
+</div>
+
+
+
+<!-- RESULT PAGE -->
+
+<div id="resultPage" class="hidden">
+
+    <h1>🎉 Quest Completed!</h1>
+
+    <p>Your Final Score</p>
+
+    <div class="score" id="score"></div>
+
+    <p id="resultMessage"></p>
+
+    <button onclick="restart()">
+        PLAY AGAIN 🔄
+    </button>
+
+</div>
+
+
+</div>
+
+
+
+<script>
+
+
+let currentSubject = "";
+
+let currentQuestion = 0;
+
+let score = 0;
+
+let selectedAnswer = "";
+
+
+
+/* QUESTIONS */
+
+const questions = {
+
+
+C: [
+
+{
+    question: "Which symbol is used to end a statement in C?",
+
+    options: [";", ":", ".", ","],
+
+    answer: ";"
+},
+
+{
+    question: "Which function is used to display output in C?",
+
+    options: [
+        "scanf()",
+        "printf()",
+        "print()",
+        "display()"
+    ],
+
+    answer: "printf()"
+},
+
+{
+    question: "What is the output?",
+
+    code:
+`int a = 10;
+printf("%d", a);`,
+
+    options: ["5", "10", "15", "0"],
+
+    answer: "10"
+},
+
+{
+    question: "Which data type is used for a whole number?",
+
+    options: [
+        "float",
+        "char",
+        "int",
+        "double"
+    ],
+
+    answer: "int"
+},
+
+{
+    question: "Which operator is used for addition?",
+
+    options: ["-", "*", "+", "/"],
+
+    answer: "+"
+}
+
+],
+
+
+
+"C++": [
+
+{
+    question: "Which symbol is used for single-line comments in C++?",
+
+    options: [
+        "//",
+        "/*",
+        "#",
+        "--"
+    ],
+
+    answer: "//"
+},
+
+{
+    question: "Which keyword is used to create a class?",
+
+    options: [
+        "object",
+        "class",
+        "create",
+        "function"
+    ],
+
+    answer: "class"
+},
+
+{
+    question: "Which function is commonly used to display output?",
+
+    options: [
+        "cin",
+        "cout",
+        "print",
+        "scanf"
+    ],
+
+    answer: "cout"
+},
+
+{
+    question: "Which operator is used with cout?",
+
+    options: [
+        ">>",
+        "<<",
+        "==",
+        "++"
+    ],
+
+    answer: "<<"
+},
+
+{
+    question: "C++ supports which programming concept?",
+
+    options: [
+        "Object Oriented Programming",
+        "Only database programming",
+        "Only HTML",
+        "None"
+    ],
+
+    answer: "Object Oriented Programming"
+}
+
+],
+
+
+
+HTML: [
+
+{
+    question: "What does HTML stand for?",
+
+    options: [
+        "Hyper Text Markup Language",
+        "High Text Machine Language",
+        "Hyper Tool Markup Language",
+        "Home Text Markup Language"
+    ],
+
+    answer: "Hyper Text Markup Language"
+},
+
+{
+    question: "Which tag is used for the main heading?",
+
+    options: [
+        "<h1>",
+        "<p>",
+        "<head>",
+        "<title>"
+    ],
+
+    answer: "<h1>"
+},
+
+{
+    question: "Which tag is used to create a paragraph?",
+
+    options: [
+        "<text>",
+        "<p>",
+        "<para>",
+        "<pg>"
+    ],
+
+    answer: "<p>"
+},
+
+{
+    question: "Which tag creates a hyperlink?",
+
+    options: [
+        "<link>",
+        "<a>",
+        "<href>",
+        "<url>"
+    ],
+
+    answer: "<a>"
+},
+
+{
+    question: "Which tag is used to insert an image?",
+
+    options: [
+        "<image>",
+        "<pic>",
+        "<img>",
+        "<src>"
+    ],
+
+    answer: "<img>"
+}
+
+],
+
+
+
+SQL: [
+
+{
+    question: "What does SQL stand for?",
+
+    options: [
+        "Structured Query Language",
+        "Simple Query Language",
+        "System Query Language",
+        "Structured Question Language"
+    ],
+
+    answer: "Structured Query Language"
+},
+
+{
+    question: "Which command is used to retrieve data?",
+
+    options: [
+        "INSERT",
+        "SELECT",
+        "DELETE",
+        "UPDATE"
+    ],
+
+    answer: "SELECT"
+},
+
+{
+    question: "Which command is used to add new data?",
+
+    options: [
+        "INSERT",
+        "SELECT",
+        "DROP",
+        "DELETE"
+    ],
+
+    answer: "INSERT"
+},
+
+{
+    question: "Which command removes a table?",
+
+    options: [
+        "DELETE",
+        "REMOVE",
+        "DROP",
+        "CLEAR"
+    ],
+
+    answer: "DROP"
+},
+
+{
+    question: "Which constraint uniquely identifies a row?",
+
+    options: [
+        "CHECK",
+        "PRIMARY KEY",
+        "NOT NULL",
+        "DEFAULT"
+    ],
+
+    answer: "PRIMARY KEY"
+}
+
+]
+
+};
+
+
+
+/* SHOW SUBJECTS */
+
+function showSubjects() {
+
+    document.getElementById("homePage")
+        .classList.add("hidden");
+
+    document.getElementById("subjectPage")
+        .classList.remove("hidden");
+}
+
+
+
+/* START QUIZ */
+
+function startQuiz(subject) {
+
+    currentSubject = subject;
+
+    currentQuestion = 0;
+
+    score = 0;
+
+    selectedAnswer = "";
+
+    document.getElementById("subjectPage")
+        .classList.add("hidden");
+
+    document.getElementById("quizPage")
+        .classList.remove("hidden");
+
+    document.getElementById("subjectTitle")
+        .innerText = subject + " Challenge";
+
+    showQuestion();
+}
+
+
+
+/* SHOW QUESTION */
+
+function showQuestion() {
+
+    let quiz = questions[currentSubject];
+
+    let q = quiz[currentQuestion];
+
+
+    document.getElementById("questionNumber")
+        .innerText =
+        "Question " +
+        (currentQuestion + 1) +
+        " of " +
+        quiz.length;
+
+
+    document.getElementById("question")
+        .innerText = q.question;
+
+
+    document.getElementById("feedback")
+        .innerText = "";
+
+
+    selectedAnswer = "";
+
+
+    /* CODE */
+
+    if (q.code) {
+
+        document.getElementById("codeBox")
+            .innerHTML =
+            `<div class="code">${q.code}</div>`;
+
+    } else {
+
+        document.getElementById("codeBox")
+            .innerHTML = "";
+
+    }
+
+
+    /* OPTIONS */
+
+    let optionsHTML = "";
+
+
+    q.options.forEach(function(option) {
+
+        optionsHTML +=
+        `<button class="option"
+        onclick="selectAnswer(this, '${escapeQuotes(option)}')">
+        ${option}
+        </button>`;
+
+    });
+
+
+    document.getElementById("options")
+        .innerHTML = optionsHTML;
+
+
+    /* BUTTONS */
+
+    document.getElementById("submitBtn")
+        .style.display = "inline-block";
+
+    document.getElementById("submitBtn")
+        .disabled = false;
+
+    document.getElementById("nextBtn")
+        .style.display = "none";
+}
+
+
+
+/* SELECT ANSWER */
+
+function selectAnswer(button, answer) {
+
+    selectedAnswer = answer;
+
+
+    document.querySelectorAll(".option")
+        .forEach(function(btn) {
+
+            btn.classList.remove("selected");
+
+        });
+
+
+    button.classList.add("selected");
+
+}
+
+
+
+/* SUBMIT ANSWER */
+
+function submitAnswer() {
+
+    if (selectedAnswer === "") {
+
+        document.getElementById("feedback")
+            .innerText =
+            "⚠️ Please select an answer first!";
+
+        return;
+    }
+
+
+    let quiz = questions[currentSubject];
+
+    let q = quiz[currentQuestion];
+
+
+    if (selectedAnswer === q.answer) {
+
+        score++;
+
+        document.getElementById("feedback")
+            .innerText =
+            "✅ Correct Answer!";
+
+    }
+
+    else {
+
+        document.getElementById("feedback")
+            .innerText =
+            "❌ Wrong Answer! Correct answer: "
+            + q.answer;
+
+    }
+
+
+    /* Disable options */
+
+    document.querySelectorAll(".option")
+        .forEach(function(button) {
+
+            button.disabled = true;
+
+        });
+
+
+    /* Disable submit */
+
+    document.getElementById("submitBtn")
+        .disabled = true;
+
+
+    /* Show NEXT button */
+
+    document.getElementById("nextBtn")
+        .style.display = "inline-block";
+
+}
+
+
+
+/* NEXT QUESTION */
+
+function nextQuestion() {
+
+    currentQuestion++;
+
+
+    if (currentQuestion < questions[currentSubject].length) {
+
+        showQuestion();
+
+    }
+
+    else {
+
+        showResult();
+
+    }
+
+}
+
+
+
+/* SHOW RESULT */
+
+function showResult() {
+
+    document.getElementById("quizPage")
+        .classList.add("hidden");
+
+    document.getElementById("resultPage")
+        .classList.remove("hidden");
+
+
+    let total = questions[currentSubject].length;
+
+
+    document.getElementById("score")
+        .innerText =
+        score + " / " + total;
+
+
+    if (score === total) {
+
+        document.getElementById("resultMessage")
+            .innerText =
+            "🏆 Perfect! You are a Coding Champion!";
+
+    }
+
+    else if (score >= 3) {
+
+        document.getElementById("resultMessage")
+            .innerText =
+            "🌟 Great job! Keep learning!";
+
+    }
+
+    else {
+
+        document.getElementById("resultMessage")
+            .innerText =
+            "💪 Good try! Practice and try again!";
+
+    }
+
+}
+
+
+
+/* PLAY AGAIN */
+
+function restart() {
+
+    document.getElementById("resultPage")
+        .classList.add("hidden");
+
+    document.getElementById("homePage")
+        .classList.remove("hidden");
+
+}
+
+
+
+/* ESCAPE QUOTES */
+
+function escapeQuotes(text) {
+
+    return text.replace(/'/g, "\\'");
+
+}
+
+</script>
+
+</body>
+
+</html>
