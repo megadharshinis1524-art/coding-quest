@@ -1,27 +1,30 @@
 💻 Coding Quest
 
-📌 About the Project
+📌 Project Description
 
-Coding Quest is an interactive web-based coding quiz designed to help students test and improve their programming knowledge in a fun and simple way.
+Coding Quest is an interactive programming quiz website created using HTML, CSS, and JavaScript.
 
-The project includes questions from:
+It helps students test their basic programming knowledge through multiple-choice questions.
 
-- C Programming
-- C++ Programming
-- HTML
-- SQL
+🎯 Subjects
 
-🎯 Features
+The quiz contains questions from:
 
-- Start Quiz
-- Multiple Programming Subjects
-- Multiple-Choice Questions
+- 🔵 C Programming
+- 🟣 C++ Programming
+- 🟢 SQL
+
+✨ Features
+
+- Simple and user-friendly interface
+- Subject selection
+- Multiple-choice questions
 - Submit Answer option
-- Shows Correct/Wrong Answer
+- Instant Correct/Wrong feedback
 - Next Question button
-- Final Score
+- Automatic score calculation
+- Final result page
 - Play Again option
-- Simple and responsive design
 
 🛠️ Technologies Used
 
@@ -29,26 +32,26 @@ The project includes questions from:
 - CSS
 - JavaScript
 
-🎮 How to Use
+🚀 How to Use
 
-1. Click START QUEST.
-2. Select a programming subject.
-3. Read the question.
-4. Select an answer.
+1. Open the Coding Quest website.
+2. Click START QUEST.
+3. Select a subject.
+4. Answer each question.
 5. Click SUBMIT ANSWER.
-6. Check the result.
-7. Click NEXT QUESTION.
-8. Complete all questions and view your final score.
-9. Click PLAY AGAIN to restart.
+6. Click NEXT QUESTION.
+7. Complete all questions.
+8. View your final score.
 
-🎓 Purpose
+📂 Project Files
 
-The main purpose of this project is to help students practice basic programming concepts through an interactive quiz.
+- "index.html" – Main quiz website
+- "README.md" – Project information
 
-📄 Project Type
+🏆 Objective
 
-Educational / Interactive Web Project
+The main objective of this project is to make programming practice simple, interactive, and enjoyable for students.
 
-👩‍💻 Technologies
+👩‍💻 Created By
 
-HTML | CSS | JavaScript
+Coding Quest Project
